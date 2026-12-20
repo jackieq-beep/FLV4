@@ -342,7 +342,8 @@ def main():
     lines += ["", "## Optional", "", f"- [Sitemap]({root}/sitemap.xml)", f"- Business contact: {site['contact_email']}", ""]
     (DIST / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['site_url']}{base}/sitemap.xml\n")
+    robots = open(ROOT / "static" / "robots-head.txt", encoding="utf-8").read()
+    (DIST / "robots.txt").write_text(f"{robots}Sitemap: {site['site_url']}{base}/sitemap.xml\n", encoding="utf-8")
     print(f"Built {len(sitemap)} pages into dist/ (base path: '{base or '/'}')")
 
 
